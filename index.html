@@ -832,7 +832,8 @@ setGun();
   var pw=document.getElementById('milPwrPw'),err=document.getElementById('milPwrErr');
   var title=document.getElementById('milPwrTitle'),go=document.getElementById('milPwrGo');
   var on=true;
-  function apply(v){on=v!==false;off.hidden=on;btn.textContent=on?'⏻ 켜짐':'⏻ 꺼짐';btn.classList.toggle('off',!on);}
+  function vis(){btn.style.display=(!on||typeof state==='undefined'||state==='menu')?'':'none';}
+  function apply(v){on=v!==false;off.hidden=on;btn.textContent=on?'⏻ 켜짐':'⏻ 꺼짐';btn.classList.toggle('off',!on);vis();}
   function close(){bg.hidden=true;pw.value='';err.textContent='';}
   btn.addEventListener('click',function(){title.textContent=on?'⏻ 게임 끄기':'⏻ 게임 켜기';go.textContent=on?'끄기':'켜기';bg.hidden=false;pw.focus();});
   document.getElementById('milPwrCancel').addEventListener('click',close);
@@ -852,6 +853,7 @@ setGun();
       .catch(function(){err.textContent='연결이 안 돼요. 잠시 뒤 다시 해 주세요.';})
       .then(function(){go.disabled=false;});
   });
+  vis();setInterval(vis,300);
   fetch(API+'?target=mil',{cache:'no-store'})
     .then(function(r){return r.ok?r.json():null;})
     .then(function(d){if(d)apply(d.on);})
